@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="유튜브 영상의 썸네일을 간편하게 추출하고 다운로드하세요. 다양한 화질 옵션을 제공합니다.">
+    <meta name="keywords" content="유튜브, 썸네일, 추출, 다운로드, YouTube, Thumbnail">
+    <title>유튜브 썸네일 추출기</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-gradient"></div>
+    
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="40" height="40" rx="8" fill="url(#gradient)"/>
+                    <path d="M28 20L16 13V27L28 20Z" fill="white"/>
+                    <defs>
+                        <linearGradient id="gradient" x1="0" y1="0" x2="40" y2="40">
+                            <stop offset="0%" stop-color="#FF0054"/>
+                            <stop offset="100%" stop-color="#FF6B35"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <h1>유튜브 썸네일 추출기</h1>
+            </div>
+            <p class="subtitle">원하는 유튜브 영상의 썸네일을 고화질로 추출하세요</p>
+        </header>
+
+        <main class="main-content">
+            <div class="input-section glass-card">
+                <label for="youtube-url" class="input-label">유튜브 URL 입력</label>
+                <div class="input-wrapper">
+                    <input 
+                        type="text" 
+                        id="youtube-url" 
+                        placeholder="https://www.youtube.com/watch?v=..." 
+                        class="url-input"
+                    >
+                    <button id="extract-btn" class="extract-btn">
+                        <span class="btn-text">추출하기</span>
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+                <p class="input-hint">예시: https://www.youtube.com/watch?v=dQw4w9WgXcQ 또는 https://youtu.be/dQw4w9WgXcQ</p>
+            </div>
+
+            <div id="error-message" class="error-message hidden">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="2"/>
+                    <path d="M10 6V10M10 14H10.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span id="error-text"></span>
+            </div>
+
+            <div id="result-section" class="result-section hidden">
+                <h2 class="section-title">추출된 썸네일</h2>
+                
+                <div class="thumbnails-grid">
+                    <div class="thumbnail-card glass-card" data-quality="maxresdefault">
+                        <div class="thumbnail-header">
+                            <h3>최고 화질</h3>
+                            <span class="quality-badge">1280×720</span>
+                        </div>
+                        <div class="thumbnail-preview">
+                            <img id="thumbnail-max" alt="최고 화질 썸네일">
+                            <div class="image-overlay">
+                                <button class="download-btn" data-quality="maxresdefault">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M12 3V16M12 16L7 11M12 16L17 11M3 21H21" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                    다운로드
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="thumbnail-card glass-card" data-quality="hqdefault">
+                        <div class="thumbnail-header">
+                            <h3>고화질</h3>
+                            <span class="quality-badge">480×360</span>
+                        </div>
+                        <div class="thumbnail-preview">
+                            <img id="thumbnail-hq" alt="고화질 썸네일">
+                            <div class="image-overlay">
+                                <button class="download-btn" data-quality="hqdefault">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M12 3V16M12 16L7 11M12 16L17 11M3 21H21" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                    다운로드
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="thumbnail-card glass-card" data-quality="mqdefault">
+                        <div class="thumbnail-header">
+                            <h3>표준 화질</h3>
+                            <span class="quality-badge">320×180</span>
+                        </div>
+                        <div class="thumbnail-preview">
+                            <img id="thumbnail-mq" alt="표준 화질 썸네일">
+                            <div class="image-overlay">
+                                <button class="download-btn" data-quality="mqdefault">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M12 3V16M12 16L7 11M12 16L17 11M3 21H21" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                    다운로드
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="thumbnail-card glass-card" data-quality="sddefault">
+                        <div class="thumbnail-header">
+                            <h3>SD 화질</h3>
+                            <span class="quality-badge">640×480</span>
+                        </div>
+                        <div class="thumbnail-preview">
+                            <img id="thumbnail-sd" alt="SD 화질 썸네일">
+                            <div class="image-overlay">
+                                <button class="download-btn" data-quality="sddefault">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M12 3V16M12 16L7 11M12 16L17 11M3 21H21" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                    다운로드
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>© 2025 유튜브 썸네일 추출기. 모든 썸네일의 저작권은 원본 동영상 소유자에게 있습니다.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
